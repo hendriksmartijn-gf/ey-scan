@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KOMWERKENBIJEY.NL — SEO/GEO Scan | Goldfizh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --purple: #7c3aed;
+      --purple-light: #a78bfa;
+      --text-primary: #f5f5f5;
+      --text-secondary: #a3a3a3;
+      --divider: #1f1f1f;
+      --row-1: #0d0d0d;
+      --row-2: #121212;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* PROGRESS */
+    #progress {
+      position: fixed; top: 0; left: 0; height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--purple-light));
+      width: 0%; z-index: 2000;
+      box-shadow: 0 0 10px rgba(124,58,237,0.9);
+      transition: width 0.07s linear;
+    }
+
+    /* NAV */
+    #nav {
+      position: fixed; top: 2px; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 56px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--divider);
+    }
+    .brand {
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .brand em { color: var(--purple); font-style: normal; }
+
+    #dots { display: flex; gap: 0.45rem; align-items: center; }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #2a2a2a; cursor: pointer; border: none; padding: 0;
+      transition: all 0.3s ease; position: relative;
+    }
+    .dot::after {
+      content: attr(title);
+      position: absolute; bottom: calc(100% + 8px); left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--text-primary); background: #1a1a1a;
+      border: 1px solid var(--divider);
+      padding: 0.2rem 0.5rem; border-radius: 3px;
+      white-space: nowrap; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .dot:hover::after { opacity: 1; }
+    .dot.active {
+      background: var(--purple);
+      transform: scale(1.55);
+      box-shadow: 0 0 8px rgba(124,58,237,0.7);
+    }
+
+    /* SECTIONS */
+    .s { width: 100%; border-bottom: 1px solid var(--divider); scroll-margin-top: 58px; }
+    .s-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: clamp(5rem, 10vw, 8rem) clamp(1.5rem, 6vw, 4rem);
+    }
+
+    /* COVER */
+    #cover {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; border-bottom: 1px solid var(--divider);
+    }
+    #cover::after {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none; z-index: 1;
+    }
+    .cover-glow {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 50%, rgba(124,58,237,0.16) 0%, transparent 68%),
+        radial-gradient(ellipse 40% 50% at 15% 85%, rgba(124,58,237,0.07) 0%, transparent 58%),
+        radial-gradient(ellipse 30% 35% at 85% 12%, rgba(167,139,250,0.05) 0%, transparent 55%);
+      animation: glowPulse 8s ease-in-out infinite alternate;
+    }
+    @keyframes glowPulse {
+      from { opacity: 0.6; transform: scale(1); }
+      to   { opacity: 1;   transform: scale(1.04); }
+    }
+    .pt-layer { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+    .pt { position: absolute; border-radius: 50%; animation: ptFloat linear infinite; }
+    @keyframes ptFloat {
+      0%   { opacity: 0; transform: translateY(0) translateX(0); }
+      12%  { opacity: var(--mop); }
+      88%  { opacity: var(--mop); }
+      100% { opacity: 0; transform: translateY(-120px) translateX(var(--px)); }
+    }
+    .cover-scan-label {
+      position: absolute;
+      top: clamp(4.5rem, 9vh, 6.5rem);
+      left: clamp(1.5rem, 5vw, 4rem);
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--text-secondary); z-index: 3;
+      opacity: 0; animation: fadein 0.6s ease 1.4s forwards;
+    }
+    @keyframes fadein { to { opacity: 1; } }
+    .cover-center {
+      position: relative; z-index: 3; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+    }
+    .cover-h1 {
+      font-size: clamp(3.5rem, 13vw, 10rem);
+      font-weight: 900; letter-spacing: -0.025em; line-height: 0.88;
+      color: var(--text-primary);
+      text-shadow:
+        0 0 80px rgba(124,58,237,0.6),
+        0 0 160px rgba(124,58,237,0.3),
+        0 0 240px rgba(124,58,237,0.12);
+      clip-path: inset(0 0 100% 0);
+      animation: revealUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+    @keyframes revealUp { to { clip-path: inset(0 0 0% 0); } }
+    .cover-sub {
+      font-size: clamp(0.9rem, 2vw, 1.25rem);
+      font-weight: 400; color: var(--text-secondary);
+      letter-spacing: 0.06em;
+      opacity: 0; animation: fadein 0.8s ease 0.9s forwards;
+    }
+    .cover-scroll {
+      position: absolute; bottom: 2.25rem; left: 50%;
+      transform: translateX(-50%); z-index: 3;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.6rem; font-size: 0.6rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-secondary); font-weight: 500;
+      white-space: nowrap;
+      opacity: 0; animation: fadein 0.6s ease 1.6s forwards;
+    }
+    .arrow-d {
+      width: 16px; height: 16px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg);
+      animation: arrowBounce 1.9s ease-in-out infinite;
+    }
+    @keyframes arrowBounce {
+      0%, 100% { transform: rotate(45deg) translate(0,0); }
+      50%       { transform: rotate(45deg) translate(3px,3px); }
+    }
+
+    /* TYPO */
+    .label {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--purple); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .label::after {
+      content: ''; flex: 1; max-width: 2rem; height: 1px;
+      background: var(--purple); opacity: 0.4;
+    }
+    .section-h {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800; line-height: 1.05;
+      letter-spacing: -0.01em; margin-bottom: 3rem;
+    }
+    .prose {
+      font-size: 1rem; line-height: 1.85;
+      color: var(--text-secondary); max-width: 68ch;
+    }
+    .prose p + p { margin-top: 1.1rem; }
+    .prose strong { color: var(--text-primary); font-weight: 600; }
+    code {
+      font-family: 'Courier New', monospace;
+      font-size: 0.82em;
+      background: rgba(124,58,237,0.1);
+      color: var(--purple-light);
+      padding: 0.1em 0.38em; border-radius: 3px;
+    }
+
+    /* FADE */
+    .fu {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fu.in { opacity: 1; transform: none; }
+
+    /* TWO COL */
+    .two-col {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 7vw, 5rem); align-items: start;
+    }
+    @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+    .pull-quote-wrap::before {
+      content: '\201C'; display: block;
+      font-size: 6rem; line-height: 0.75;
+      color: var(--purple); opacity: 0.25;
+      font-family: Georgia, serif;
+      margin-bottom: 0.25rem; margin-left: -0.15rem;
+    }
+    .pull-quote {
+      font-size: clamp(1.25rem, 2.8vw, 1.85rem);
+      font-weight: 700; line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    /* STATS */
+    .stat-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+      margin: 3rem 0;
+      border: 1px solid var(--divider); border-radius: 2px;
+    }
+    @media (max-width: 600px) { .stat-bar { grid-template-columns: 1fr; } }
+    .stat-cell { padding: 2rem 2.5rem; border-right: 1px solid var(--divider); }
+    .stat-cell:last-child { border-right: none; }
+    @media (max-width: 600px) {
+      .stat-cell { border-right: none; border-bottom: 1px solid var(--divider); }
+      .stat-cell:last-child { border-bottom: none; }
+    }
+    .stat-num {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900; color: var(--purple);
+      line-height: 1; letter-spacing: -0.025em;
+    }
+    .stat-lbl {
+      font-size: 0.73rem; color: var(--text-secondary);
+      font-weight: 500; letter-spacing: 0.07em;
+      text-transform: uppercase; margin-top: 0.4rem;
+    }
+
+    /* TRAFFIC MIX BAR */
+    .mix-bar {
+      display: flex; height: 44px;
+      border-radius: 3px; overflow: hidden;
+      margin: 2.5rem 0 1rem;
+      border: 1px solid var(--divider);
+    }
+    .mix-seg {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.04em; color: #fff;
+      white-space: nowrap; overflow: hidden;
+    }
+    .mix-seg.paid { background: #ef4444; }
+    .mix-seg.ref  { background: #f59e0b; }
+    .mix-seg.org  { background: #22c55e; }
+    .mix-seg.dir  { background: #3b82f6; }
+    .mix-seg.soc  { background: #a78bfa; }
+    .mix-seg.ai   { background: var(--purple); }
+    .mix-seg.rest { background: #404040; color: #bbb; }
+    .mix-legend {
+      display: flex; flex-wrap: wrap; gap: 1.5rem;
+      font-size: 0.78rem; color: var(--text-secondary);
+      margin-bottom: 3rem;
+    }
+    .mix-legend span.sw {
+      display: inline-block; width: 10px; height: 10px;
+      border-radius: 2px; margin-right: 0.4rem;
+      vertical-align: middle;
+    }
+
+    /* AUDIT */
+    .audit-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      margin-bottom: 4rem;
+      border: 1px solid var(--divider);
+    }
+    @media (max-width: 700px) { .audit-grid { grid-template-columns: 1fr; } }
+    .audit-block {
+      padding: 2rem 2.5rem;
+      border-bottom: 1px solid var(--divider);
+      border-right: 1px solid var(--divider);
+      transition: background 0.2s;
+    }
+    .audit-block:hover { background: #0d0d0d; }
+    .audit-block:nth-child(2n) { border-right: none; }
+    @media (max-width: 700px) { .audit-block { border-right: none; } }
+    .audit-block:nth-last-child(-n+2) { border-bottom: none; }
+    .audit-block:last-child { border-bottom: none; border-right: none; }
+    @media (max-width: 700px) { .audit-block:last-child { border-bottom: none; } }
+    .ab-num {
+      font-size: 0.58rem; font-weight: 700; color: var(--purple);
+      letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 0.6rem; opacity: 0.8;
+    }
+    .ab-title {
+      font-size: 1rem; font-weight: 700;
+      color: var(--text-primary); margin-bottom: 0.4rem;
+    }
+    .ab-verdict {
+      font-size: 0.88rem; font-style: italic;
+      color: var(--text-primary); opacity: 0.7; margin-bottom: 0.7rem;
+    }
+    .ab-body {
+      font-size: 0.85rem; line-height: 1.78;
+      color: var(--text-secondary); margin-bottom: 1rem;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.38rem;
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .bdot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .kritiek .bdot { background: #ef4444; } .kritiek { color: #ef4444; }
+    .aandacht .bdot { background: #f59e0b; } .aandacht { color: #f59e0b; }
+    .letop .bdot { background: #3b82f6; } .letop { color: #3b82f6; }
+
+    /* TABLES */
+    .tbl-label {
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-secondary); margin-bottom: 1.25rem;
+    }
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    thead tr { background: var(--purple); }
+    thead th {
+      text-align: left; padding: 0.85rem 1.2rem;
+      font-weight: 600; font-size: 0.68rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.95); white-space: nowrap;
+    }
+    tbody tr:nth-child(odd)  { background: var(--row-1); }
+    tbody tr:nth-child(even) { background: var(--row-2); }
+    tbody tr { transition: background 0.15s; }
+    tbody tr:hover { background: #1c1c1c !important; }
+    tbody td {
+      padding: 0.85rem 1.2rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--divider);
+      vertical-align: middle;
+    }
+    tbody td:first-child { color: var(--text-primary); font-weight: 500; }
+    .ph  { color: #ef4444; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .pm  { color: #f59e0b; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .pl  { color: #3b82f6; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .vis-y { color: #22c55e; font-weight: 700; }
+    .vis-n { color: #ef4444; font-weight: 700; }
+    .vis-q { color: #f59e0b; font-weight: 700; }
+
+    /* MATURITY */
+    .mat-wrap { margin: 4.5rem 0 3rem; }
+    .mat-title {
+      font-size: 0.66rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-secondary); margin-bottom: 3rem;
+    }
+    .mat-viz { position: relative; }
+    .mat-zones {
+      display: flex; height: 6px;
+      border-radius: 3px; overflow: hidden; margin-bottom: 0;
+    }
+    .mat-zone { flex: 1; opacity: 0.55; }
+    .mat-zone-1 { background: #ef4444; border-radius: 3px 0 0 3px; }
+    .mat-zone-2 { background: #f59e0b; }
+    .mat-zone-3 { background: #22c55e; }
+    .mat-zone-4 { background: #06b6d4; }
+    .mat-zone-5 { background: var(--purple); border-radius: 0 3px 3px 0; }
+    .mat-zone-labels { display: flex; margin-top: 0.5rem; margin-bottom: 3rem; }
+    .mat-zlbl {
+      flex: 1; font-size: 0.55rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      text-align: center; color: var(--text-secondary); opacity: 0.5;
+    }
+    .mat-zlbl:first-child { text-align: left; }
+    .mat-zlbl:last-child  { text-align: right; }
+    .mat-markers { position: relative; height: 70px; }
+    .mat-marker {
+      position: absolute; bottom: 0;
+      display: flex; flex-direction: column; align-items: center;
+      transform: translateX(-50%);
+    }
+    .mat-mlabel {
+      font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      white-space: nowrap; margin-bottom: 5px;
+    }
+    .mat-mline { width: 1px; height: 26px; }
+    .mat-mdot  { width: 16px; height: 16px; border-radius: 50%; margin-top: 2px; }
+    .mnow { left: 28%; }
+    .mnow .mat-mlabel { color: var(--purple-light); }
+    .mnow .mat-mline  { background: var(--purple); }
+    .mnow .mat-mdot   { background: var(--purple); border: 2px solid var(--purple-light); box-shadow: 0 0 12px rgba(124,58,237,0.8); }
+    .mtgt { left: 60%; }
+    .mtgt .mat-mlabel { color: var(--text-secondary); }
+    .mtgt .mat-mline  { border-left: 1px dashed #444; background: transparent; width: 0; }
+    .mtgt .mat-mdot   { background: transparent; border: 2px dashed #555; }
+    .mat-track { position: relative; height: 4px; background: var(--divider); border-radius: 2px; }
+    .mat-fill {
+      position: absolute; left: 0; top: 0; height: 100%;
+      width: 28%;
+      background: linear-gradient(90deg, var(--purple), var(--purple-light));
+      border-radius: 2px;
+    }
+    .mat-steps { display: flex; justify-content: space-between; margin-top: -7px; }
+    .mat-step { display: flex; flex-direction: column; align-items: center; flex: 1; }
+    .mat-step:first-child { align-items: flex-start; }
+    .mat-step:last-child  { align-items: flex-end; }
+    .mat-sdot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #151515; border: 2px solid #333;
+      position: relative; z-index: 3;
+    }
+    .mat-sdot.done { background: var(--purple); border-color: var(--purple-light); }
+    .mat-slbl {
+      font-size: 0.72rem; color: var(--text-secondary);
+      margin-top: 0.7rem; font-weight: 500; text-align: center;
+    }
+    .mat-snum { font-size: 0.58rem; color: #333; margin-top: 0.15rem; }
+
+    /* FINDINGS */
+    .findings-list { max-width: 860px; }
+    .finding {
+      display: grid; grid-template-columns: 5rem 1fr;
+      gap: 0 2rem; padding: 2.75rem 0;
+      border-bottom: 1px solid var(--divider);
+      align-items: start;
+    }
+    .finding:first-child { border-top: 1px solid var(--divider); }
+    .f-num {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900; color: var(--purple);
+      opacity: 0.22; line-height: 1;
+      letter-spacing: -0.02em; padding-top: 0.1rem;
+      transition: opacity 0.3s;
+    }
+    .finding:hover .f-num { opacity: 0.6; }
+    .f-title {
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.55rem; line-height: 1.3;
+    }
+    .f-context {
+      font-size: 0.9rem; line-height: 1.78;
+      color: var(--text-secondary); margin-bottom: 0.75rem;
+    }
+    .f-tag {
+      display: inline-block; font-size: 0.6rem;
+      font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.58rem; border-radius: 3px;
+    }
+    .qw    { background: rgba(34,197,94,0.09); color: #22c55e; }
+    .str   { background: rgba(59,130,246,0.09); color: #3b82f6; }
+    .strat { background: rgba(124,58,237,0.12); color: var(--purple-light); }
+
+    /* ROADMAP */
+    .timeline-wrap { position: relative; }
+    .timeline-track {
+      position: absolute; top: 1.75rem; left: 1.75rem; right: 1.75rem;
+      height: 1px; background: var(--divider); z-index: 0;
+    }
+    @media (max-width: 700px) { .timeline-track { display: none; } }
+    .timeline {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; position: relative; z-index: 1;
+    }
+    @media (max-width: 700px) { .timeline { grid-template-columns: 1fr; gap: 3rem; } }
+    .phase { padding-right: 2.5rem; }
+    .phase:last-child { padding-right: 0; }
+    .ph-circle {
+      width: 3.5rem; height: 3.5rem; border-radius: 50%;
+      border: 1px solid var(--divider);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-secondary);
+      background: var(--bg); margin-bottom: 1.5rem;
+    }
+    .phase:first-child .ph-circle {
+      background: var(--purple); border-color: var(--purple); color: #fff;
+      box-shadow: 0 0 20px rgba(124,58,237,0.45);
+    }
+    .ph-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.2rem; }
+    .ph-dur { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1.4rem; font-weight: 500; }
+    .ph-actions { display: flex; flex-direction: column; gap: 0.7rem; }
+    .ph-action {
+      display: flex; gap: 0.65rem; align-items: flex-start;
+      font-size: 0.86rem; color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .ph-dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--purple); flex-shrink: 0;
+      margin-top: 0.6rem; opacity: 0.6;
+    }
+    .phase:first-child .ph-action { color: #c4b5fd; }
+    .phase:first-child .ph-dot { opacity: 0.9; }
+
+    /* NEXT */
+    .next-split {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 8vw, 6rem); align-items: start;
+    }
+    @media (max-width: 700px) { .next-split { grid-template-columns: 1fr; } }
+    .next-h {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 800; line-height: 1.12;
+      letter-spacing: -0.01em; margin-bottom: 1.35rem;
+    }
+    .next-actions { display: flex; flex-direction: column; gap: 2rem; }
+    .next-action {
+      display: flex; gap: 1.25rem; align-items: flex-start;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--divider);
+    }
+    .next-action:last-child { border-bottom: none; padding-bottom: 0; }
+    .na-num {
+      font-size: 2.2rem; font-weight: 900;
+      color: var(--purple); line-height: 1;
+      flex-shrink: 0; min-width: 2.5rem; opacity: 0.5;
+    }
+    .na-title {
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.3rem; margin-top: 0.35rem;
+    }
+    .na-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; }
+
+    /* CLOSING */
+    #closing {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; scroll-margin-top: 58px;
+    }
+    #closing::after {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none; z-index: 1;
+    }
+    .closing-glow {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 85% 75% at 50% 50%, rgba(167,139,250,0.13) 0%, transparent 65%),
+        radial-gradient(ellipse 35% 40% at 80% 80%, rgba(124,58,237,0.08) 0%, transparent 55%),
+        radial-gradient(ellipse 25% 30% at 20% 15%, rgba(124,58,237,0.06) 0%, transparent 50%);
+      animation: glowPulse 9s ease-in-out infinite alternate;
+    }
+    .close-center {
+      position: relative; z-index: 3; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+    }
+    .close-h {
+      font-size: clamp(4.5rem, 15vw, 11rem);
+      font-weight: 900; letter-spacing: -0.025em; line-height: 0.88;
+      color: var(--text-primary);
+      text-shadow:
+        0 0 60px rgba(167,139,250,0.55),
+        0 0 120px rgba(124,58,237,0.3),
+        0 0 200px rgba(124,58,237,0.12);
+    }
+    .close-sub {
+      font-size: clamp(0.78rem, 1.4vw, 0.9rem);
+      color: var(--text-secondary);
+      letter-spacing: 0.06em; margin-top: 0.85rem;
+    }
+    .close-url {
+      font-size: 0.68rem; color: var(--purple-light);
+      font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav id="nav">
+  <div class="brand">Goldfizh <em>×</em> EY Careers</div>
+  <div id="dots"></div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════
+     1. COVER
+══════════════════════════════════════════ -->
+<section id="cover">
+  <div class="cover-glow"></div>
+  <div class="pt-layer" id="pt-cover"></div>
+  <div class="cover-scan-label">SEO/GEO Scan — April 2026</div>
+  <div class="cover-center">
+    <h1 class="cover-h1">KOMWERKEN<br>BIJEY.NL</h1>
+    <p class="cover-sub">Mooi platform, dure klikken</p>
+  </div>
+  <div class="cover-scroll">
+    Scroll to explore
+    <div class="arrow-d"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     2. VOORAF
+══════════════════════════════════════════ -->
+<div class="s" id="s-vooraf">
+<div class="s-inner">
+  <div class="label fu">Vooraf</div>
+  <div class="two-col">
+    <div class="fu" style="transition-delay:0.07s">
+      <div class="pull-quote-wrap">
+        <p class="pull-quote">In 4 weken 5.245 bezoekers. Zes van de tien kwamen binnen via een betaalde klik. Eén op de tien via organisch.</p>
+      </div>
+    </div>
+    <div class="fu prose" style="transition-delay:0.17s">
+      <p>Komwerkenbijey.nl is het Nederlandse recruitmentplatform van EY: een Webflow-site die eind 2025 live ging als centrale employer brand-bestemming. In de meetperiode van 25 maart tot en met 21 april 2026 trok de site <strong>5.245 actieve gebruikers</strong> en genereerde <strong>64.254 events</strong>. De engagement is hoog: gemiddeld 78 seconden per bezoeker. De sollicitatiepagina's werken — bouncepercentages onder de 15% op de belangrijkste landingspagina's.</p>
+      <p>Maar de onderliggende verkeersmix vertelt een ander verhaal. <strong>61% van alle gebruikers komt binnen via betaalde kanalen</strong> (Google Ads, display, Instagram paid). Organisch verkeer vanuit Google en Bing samen goed voor 10,6%. Voor een domein dat in 4 weken 3.000+ branded clicks via Google Ads afrekent, is dit een kostbare afhankelijkheid — en een signaal dat het organische fundament nog niet staat.</p>
+      <p>Deze scan gaat over wat er technisch achter de gevel zit, wat AI-zoekmachines zien, en hoe de Webflow-migratie van het afgelopen half jaar zich vertaalt naar vindbaarheid voor de kandidaten die EY wil bereiken.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     3. WIE IS EY / DE MARKT
+══════════════════════════════════════════ -->
+<div class="s" id="s-wie-is-ey">
+<div class="s-inner">
+  <div class="label fu">EY Careers &amp; de Big 4-arbeidsmarkt</div>
+
+  <div class="stat-bar fu" style="transition-delay:0.08s">
+    <div class="stat-cell">
+      <div class="stat-num">4.518</div>
+      <div class="stat-lbl">medewerkers EY NL (2024/25)</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">903</div>
+      <div class="stat-lbl">nieuwe medewerkers aangenomen</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">€1,1&nbsp;mld</div>
+      <div class="stat-lbl">omzet +5,9% y/y</div>
+    </div>
+  </div>
+
+  <div class="prose fu" style="transition-delay:0.16s">
+    <p>EY Nederland sloot boekjaar 2024/2025 af met een omzet van <strong>€1,102 miljard</strong> (+5,9%), 4.518 medewerkers en 903 nieuwe aanwervingen — tegenover 756 een jaar eerder. De strategisch-advies tak EY-Parthenon groeide 33% naar €102 miljoen. Consulting (het grootste vakgebied in de site-analyse, 1.066 pageviews op de vakgebied-pagina) bleef met +1% stabiel. De perspectieven voor recruitment staan of vallen met AI- en duurzaamheidstransformatie: dit zijn precies de thema's die EY in zijn werving omarmt (zie de pagina "Werken met AI bij EY" — 455 views, maar een bouncepercentage van 43%, het hoogste van alle hoofdpagina's).</p>
+    <p>De bredere Big 4-arbeidsmarkt is nog altijd een <strong>war for talent</strong>. Tilburgse economen publiceerden in maart 2026 onderzoek dat laat zien dat het tekort aan accountants onder andere wordt veroorzaakt door een structureel negatief beeld van het vak onder studenten. Conventionele werving — gastcolleges, carrièredagen — verandert dat beeld nauwelijks. Alleen inhouse-dagen hebben meetbaar effect. Vertaald naar deze scan: <strong>online content die het beeld van het vak bijstelt is zeldzaam en schaars</strong>. Wie dat digitaal wel goed aanpakt, wint kandidaten. Wie vertrouwt op merkadvertenties via Google, betaalt elke maand opnieuw voor dezelfde reach.</p>
+    <p>Werkenbijdeloitte.nl geldt al jaren als de benchmark voor NL-carrièresites. PwC en KPMG voeren vergelijkbare eigen domeinen. EY's situatie is uniek: er zijn <strong>twee actieve EY-careers-bestemmingen</strong> — komwerkenbijey.nl (Webflow) en ey.com/nl_nl/werken-bij-ey (het wereldwijde EY-domein). Dat creëert organische cannibalisatie: ey.com heeft de domeinautoriteit, komwerkenbijey.nl heeft de candidate experience. Op dit moment wijzen beide kanten naar elkaar, maar één van de twee heeft de autoriteit en rankt. Analyticsdata bevestigt het: <strong>ey.com is met 670 verwijzingen (12,8%) de op één na grootste verkeersbron</strong> naar komwerkenbijey.nl.</p>
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     4. VERKEER &amp; BRONNEN
+══════════════════════════════════════════ -->
+<div class="s" id="s-verkeer">
+<div class="s-inner">
+  <div class="label fu">Verkeer &amp; bronnen</div>
+  <h2 class="section-h fu">Waar komt het verkeer vandaan?</h2>
+
+  <div class="tbl-label fu">Verkeersmix, actieve gebruikers, 25 mrt – 21 apr 2026 (GA4 — EY Careers)</div>
+
+  <!-- Proportionele bar -->
+  <div class="mix-bar fu" style="transition-delay:0.06s">
+    <div class="mix-seg paid" style="flex:61.1">Paid · 61%</div>
+    <div class="mix-seg ref"  style="flex:18.8">Referral · 19%</div>
+    <div class="mix-seg org"  style="flex:10.6">Organic · 11%</div>
+    <div class="mix-seg dir"  style="flex:8.3">Direct · 8%</div>
+    <div class="mix-seg rest" style="flex:1.2">Overig · 1%</div>
+  </div>
+  <div class="mix-legend fu" style="transition-delay:0.08s">
+    <div><span class="sw" style="background:#ef4444"></span>Paid: google/cpc 3.025 · display/cpc 50 · ig/paid 112 · fb/paid 20</div>
+    <div><span class="sw" style="background:#f59e0b"></span>Referral: ey.com 670 · linkedin 232 · careers.ey.com 10</div>
+    <div><span class="sw" style="background:#22c55e"></span>Organic: google 458 · bing 96 · ecosia 1</div>
+    <div><span class="sw" style="background:#3b82f6"></span>Direct: 437</div>
+  </div>
+
+  <div class="prose fu" style="transition-delay:0.1s">
+    <p>Met 3.025 van de 5.245 actieve gebruikers loopt Google Ads uit als het enige meaningful wervingskanaal. Organisch verkeer via Google (458) en Bing (96) samen — <strong>554 gebruikers, minder dan een vijfde van wat paid levert</strong>. Voor vergelijking: werkenbijdeloitte.nl en vergelijkbare NL-carrièresites draaien doorgaans 30–45% van hun verkeer organisch. Direct verkeer (437) is een signaal van brand recall, maar inherent gecapteerd — deze mensen zoeken al gericht EY.</p>
+    <p>Opvallend klein, maar wel aanwezig: <strong>7 actieve gebruikers via ChatGPT</strong>, 1 via Copilot, en referrals uit Brave Search en Ecosia. De LLM-ontdekking van EY Careers is begonnen — alleen nog niet op schaal. Dit is exact het moment waarop GEO (Generative Engine Optimization) het verschil gaat maken: wie nu zijn content leesbaar maakt voor AI-crawlers, wordt de bron die over 12 maanden bij elke "waar werk ik als consultant in Nederland"-vraag genoemd wordt.</p>
+  </div>
+
+  <div class="tbl-label fu" style="transition-delay:0.14s; margin-top:3rem">Top-10 meest bezochte pagina's (weergaven)</div>
+  <div class="tbl-wrap fu" style="transition-delay:0.16s">
+    <table>
+      <thead>
+        <tr>
+          <th>Pagina</th>
+          <th>Views</th>
+          <th>Actieve gebr.</th>
+          <th>Bounce</th>
+          <th>Observatie</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Vacatures (hoofdpagina)</td>
+          <td>4.241</td>
+          <td>2.700</td>
+          <td>14%</td>
+          <td>Hero-pagina — goede engagement, title tag te lang (96 tekens)</td>
+        </tr>
+        <tr>
+          <td>Homepage</td>
+          <td>3.614</td>
+          <td>2.602</td>
+          <td>11%</td>
+          <td>Sterke retentie — placeholder video &amp; zware image grid</td>
+        </tr>
+        <tr>
+          <td>Vacatures Consulting</td>
+          <td>1.066</td>
+          <td>860</td>
+          <td>16%</td>
+          <td>Drukbezochte sub-hub — goede kans voor AI-content "tech consultant"</td>
+        </tr>
+        <tr>
+          <td>Vacatures Student</td>
+          <td>951</td>
+          <td>635</td>
+          <td>8%</td>
+          <td>Laagste bounce in top-10 — studentenflow werkt</td>
+        </tr>
+        <tr>
+          <td>Vacatures EY-Parthenon</td>
+          <td>946</td>
+          <td>696</td>
+          <td>29%</td>
+          <td>Hoge bounce — content sluit niet aan bij zoekintent</td>
+        </tr>
+        <tr>
+          <td>Vacatures Core Business Services</td>
+          <td>692</td>
+          <td>591</td>
+          <td>28%</td>
+          <td>Hoge bounce — idem, ruimte voor scherpere copy</td>
+        </tr>
+        <tr>
+          <td>Werken bij EY als Starter</td>
+          <td>657</td>
+          <td>510</td>
+          <td>8%</td>
+          <td>Sterk — starter-flow is conversiepagina #1</td>
+        </tr>
+        <tr>
+          <td>Vacatures Assurance</td>
+          <td>526</td>
+          <td>384</td>
+          <td>9%</td>
+          <td>Lage bounce, maar relatief klein volume voor grootste vakgebied EY</td>
+        </tr>
+        <tr>
+          <td>Werken met AI bij EY</td>
+          <td>455</td>
+          <td>280</td>
+          <td><span class="vis-n">43%</span></td>
+          <td>Hoogste bounce — meest bezochte thema-pagina, minst overtuigende content</td>
+        </tr>
+        <tr>
+          <td>Tax (vakgebied)</td>
+          <td>392</td>
+          <td>283</td>
+          <td>19%</td>
+          <td>Paginatitel is alleen "Tax" — geen zoektermen, geen context</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     5. TECHNISCHE AUDIT
+══════════════════════════════════════════ -->
+<div class="s" id="s-technische-audit">
+<div class="s-inner">
+  <div class="label fu">Technische audit</div>
+  <h2 class="section-h fu">Technische audit</h2>
+
+  <div class="audit-grid fu" style="transition-delay:0.08s">
+
+    <div class="audit-block">
+      <div class="ab-num">01 — Laadsnelheid</div>
+      <div class="ab-title">Webflow hero laadt een afbeelding genaamd "PlaceholderVideo2.webp"</div>
+      <div class="ab-verdict">"De homepage-hero is letterlijk een placeholder-asset die nooit is vervangen."</div>
+      <p class="ab-body">De homepage laadt als hero-visual <code>6929ac28ac2a6ec2449c84db_PlaceholderVideo2.webp</code> — een Webflow-placeholder die structureel als LCP-element fungeert. Hieronder laadt direct een galerij van ruim 25 recruiterfoto's in AVIF, plus verhalen-carrousel met portretfoto's. Voor een Webflow-site op gedeelde CDN (cdn.prod.website-files.com) verlengt dit zowel LCP als totale render-tijd op mobiele netwerken. Aanbeveling: vervang de placeholder door een geoptimaliseerde werkelijke hero (video ≤3MB met poster image ≤80KB), en lazy-load de recruitergalerij tot onder de fold.</p>
+      <span class="badge kritiek"><span class="bdot"></span>Kritiek</span>
+    </div>
+
+    <div class="audit-block">
+      <div class="ab-num">02 — Vacature-indexering</div>
+      <div class="ab-title">Jobs wonen op careers.ey.com en eyglobal.yello.co — niet op komwerkenbijey.nl</div>
+      <div class="ab-verdict">"Elke vacature linkt de kandidaat — en Google — weg van het domein."</div>
+      <p class="ab-body">De overzichtspagina /vacatures laat jobtitels zien, maar zodra een kandidaat op een vacature klikt, opent careers.ey.com (SAP SuccessFactors) of eyglobal.yello.co. Voor de <strong>SEO- en AI-vindbaarheid van individuele rollen</strong> is dit een kostbaar patroon: Google's JobPosting-rich-results, Google for Jobs en LLM-bronvermelding zijn allemaal verbonden aan de pagina waar de vacature inhoudelijk staat. In de huidige setup krijgt het externe ATS-domein de SEO-waarde, niet komwerkenbijey.nl. Oplossing: jobs syndiceren naar het eigen domein via een Webflow CMS-koppeling of een lichte proxy, met volledige JobPosting structured data per rol.</p>
+      <span class="badge kritiek"><span class="bdot"></span>Kritiek</span>
+    </div>
+
+    <div class="audit-block">
+      <div class="ab-num">03 — Title tags</div>
+      <div class="ab-title">Homepage 61 tekens · /vacatures 96 tekens</div>
+      <div class="ab-verdict">"De hoofdlandingspagina wordt in Google afgekapt op ongeveer 'auditor, manager…'"</div>
+      <p class="ab-body">Homepage: <code>"Werken bij EY | Shape your future with confidence | EY Careers"</code> — net over de grens van 60 tekens, verder functioneel maar zonder specifieke zoektermen zoals "vacatures", "consultant" of "traineeship". De /vacatures-pagina gebruikt <code>"Vacatures | Vind jouw baan als consultant, fiscalist, auditor, manager, accounting | EY Careers"</code> — <strong>96 tekens en afgekapt in elke SERP</strong>. Een kortere versie ("Vacatures bij EY | Consultant · Fiscalist · Auditor · Traineeships") is beter leesbaar voor zowel kandidaat als zoekmachine. De /tax-pagina heeft een vakgebied-titel die simpelweg "Tax" is (4 tekens, geen context).</p>
+      <span class="badge kritiek"><span class="bdot"></span>Kritiek</span>
+    </div>
+
+    <div class="audit-block">
+      <div class="ab-num">04 — Duplicate content / hreflang</div>
+      <div class="ab-title">~70 auto-vertaalde URL-varianten verschijnen in GA4 — meeste met 0-2 bezoeken</div>
+      <div class="ab-verdict">"Weens, Oekraïens, Farsi, Arabisch, Mandarijn — allemaal geïndexeerd, niemand leest het."</div>
+      <p class="ab-body">In de analytics-export komen pageviews terug van tientallen taalvarianten (Duits, Frans, Portugees, Turks, Russisch, Oekraïens, Arabisch, Farsi, Hindi, Vereenvoudigd Chinees…), merendeel met 0 tot 2 actieve gebruikers. Meerdere titels bevatten de string <code>"--- "</code>, een concatenatie-bug van het vertaalsysteem (bv. <em>"Working at EY as a student … --- Werken bij EY als student …"</em>). Dit creëert duplicate content, verwatert de hreflang-signalen en leidt tot crawl-budget-verspilling. Aanbeveling: deïndexeer alle niet-NL en niet-EN-UK varianten via <code>noindex</code> of verwijder de vertaalautomatisering voor markten waar EY NL niet op focust.</p>
+      <span class="badge kritiek"><span class="bdot"></span>Kritiek</span>
+    </div>
+
+    <div class="audit-block">
+      <div class="ab-num">05 — Structured data</div>
+      <div class="ab-title">Geen JobPosting, geen Organization, geen FAQPage gedetecteerd</div>
+      <div class="ab-verdict">"Zonder schema valt de Big 4-concurrent in Google for Jobs op — EY niet."</div>
+      <p class="ab-body">De fetches van homepage en /vacatures bevatten geen schema.org structured data in de HTML-body. Voor een carrièresite in 2026 is dit een hard gemis op drie vlakken: (1) <code>JobPosting</code> schema per vacature onlockt Google for Jobs en vergelijkbare AI-aggregators (het ATS levert dit niet door naar komwerkenbijey.nl), (2) <code>Organization</code> schema op de homepage met logo, sameAs-links naar EY's sociale kanalen en hoofdkantoor verankert het merk in knowledge-graph-termen, (3) <code>FAQPage</code> schema op de sollicitatieprocedure-pagina (huidige bouncepct. 14%) levert direct antwoordcitaten in AI Overviews. Webflow ondersteunt custom schema via embed-blokken — implementatie is een kwestie van JSON-LD per template.</p>
+      <span class="badge aandacht"><span class="bdot"></span>Aandacht</span>
+    </div>
+
+    <div class="audit-block">
+      <div class="ab-num">06 — Domein-architectuur</div>
+      <div class="ab-title">komwerkenbijey.nl competeert met ey.com/nl_nl/werken-bij-ey</div>
+      <div class="ab-verdict">"Twee EY-bestemmingen voor 'werken bij EY' — Google weet niet welke te tonen."</div>
+      <p class="ab-body">Een Google-zoekopdracht op "werken bij EY" of "carrière EY Nederland" retourneert zowel komwerkenbijey.nl als ey.com/nl_nl/werken-bij-ey en ey.com/nl_nl/careers. De twee domeinen overlappen in content, maar hebben radicaal verschillende autoriteit: ey.com is een wereldwijd merk-domein met decennia-oude backlinks, komwerkenbijey.nl is een zes maanden oud Webflow-domein. Zonder duidelijke canonical-strategie en kruislinking zal ey.com consistent de organische posities winnen, ongeacht hoe goed komwerkenbijey.nl wordt geoptimaliseerd. Dit is geen technische fout maar een architectuurbeslissing die alignment vereist tussen EY NL Marketing en EY Global Digital.</p>
+      <span class="badge aandacht"><span class="bdot"></span>Aandacht</span>
+    </div>
+  </div>
+
+  <div class="tbl-label fu">On-page checklist — op basis van live audit komwerkenbijey.nl (homepage + /vacatures)</div>
+  <div class="tbl-wrap fu" style="transition-delay:0.1s">
+    <table>
+      <thead>
+        <tr>
+          <th>Element</th>
+          <th>Bevinding</th>
+          <th>Prioriteit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hero-asset homepage</td>
+          <td>"PlaceholderVideo2.webp" — placeholder-naam als productieasset · render-blocking image grid eronder</td>
+          <td><span class="ph">Hoog</span></td>
+        </tr>
+        <tr>
+          <td>JobPosting schema</td>
+          <td>Afwezig · vacatures wonen off-domain op careers.ey.com en yello.co — geen Google for Jobs-indexing via komwerkenbijey.nl</td>
+          <td><span class="ph">Hoog</span></td>
+        </tr>
+        <tr>
+          <td>Title tag /vacatures</td>
+          <td>96 tekens — afgekapt in elke SERP, zoektermen zoals "traineeship" ontbreken</td>
+          <td><span class="ph">Hoog</span></td>
+        </tr>
+        <tr>
+          <td>Title tag /tax (en andere vakgebied-pagina's)</td>
+          <td>"Tax" — 4 tekens, geen context, geen zoekterm</td>
+          <td><span class="ph">Hoog</span></td>
+        </tr>
+        <tr>
+          <td>Auto-vertaalde URL-varianten</td>
+          <td>~70 taalvarianten geïndexeerd (incl. titel-concatenatiebug met " --- ") · nagenoeg geen bezoekers</td>
+          <td><span class="ph">Hoog</span></td>
+        </tr>
+        <tr>
+          <td>Structured data (Organization, FAQPage)</td>
+          <td>Geen schema.org JSON-LD gedetecteerd op homepage of sollicitatieprocedure</td>
+          <td><span class="ph">Hoog</span></td>
+        </tr>
+        <tr>
+          <td>Domein-architectuur</td>
+          <td>komwerkenbijey.nl versus ey.com/nl_nl/werken-bij-ey — overlappende content, geen heldere canonical-strategie</td>
+          <td><span class="ph">Hoog</span></td>
+        </tr>
+        <tr>
+          <td>Bouncepercentage /werken-met-ai</td>
+          <td>43% op de meest bezochte thema-pagina — hoogste van de top-10</td>
+          <td><span class="pm">Midden</span></td>
+        </tr>
+        <tr>
+          <td>Case Template-pagina (73 views / 16 gebruikers)</td>
+          <td>Lijkt een onbedoeld gepubliceerde contenttemplate — overweeg <code>noindex</code></td>
+          <td><span class="pm">Midden</span></td>
+        </tr>
+        <tr>
+          <td>Alt-teksten</td>
+          <td>Recruiterportretten en project-avifs gebruiken cryptische bestandsnamen (<code>A7R09823.avif</code>) — niet-beoordeelbaar op alt zonder DOM-crawl</td>
+          <td><span class="pm">Midden</span></td>
+        </tr>
+        <tr>
+          <td>HTTPS</td>
+          <td>Volledig HTTPS, geen mixed content gedetecteerd</td>
+          <td><span class="pl">Laag</span></td>
+        </tr>
+        <tr>
+          <td>Robots.txt &amp; sitemap.xml</td>
+          <td>Niet live te valideren vanuit deze scan — aanbevolen check via Search Console</td>
+          <td><span class="pl">Laag</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     6. GEO & AI-ZICHTBAARHEID
+══════════════════════════════════════════ -->
+<div class="s" id="s-geo">
+<div class="s-inner">
+  <div class="label fu">GEO &amp; AI-zichtbaarheid</div>
+  <h2 class="section-h fu">GEO &amp; AI-zichtbaarheid</h2>
+
+  <div class="prose fu">
+    <p>De grootste recruitmentvragen van 2026 worden niet meer alleen in Google gesteld. Kandidaten vragen ChatGPT "wat is het verschil tussen werken bij EY en werken bij Deloitte", "hoe werkt het assessment bij EY", of "welke traineeships zijn er voor datascience in Nederland". AI-zoekmachines bouwen hun antwoorden op gestructureerde content, duidelijk geformuleerde definities en gezaghebbende bronvermeldingen. De scan bekeek komwerkenbijey.nl door die lens.</p>
+  </div>
+
+  <div class="tbl-label fu" style="margin-top:3rem">Zichtbaarheidsindicatoren — kwalitatieve observatie, april 2026</div>
+  <div class="tbl-wrap fu">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicator</th>
+          <th>Status</th>
+          <th>Observatie</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Google AI Overview bij "werken bij EY Nederland"</td>
+          <td><span class="vis-q">Zichtbaar, EY genoemd</span></td>
+          <td>AIO citeert primair ey.com/nl_nl/werken-bij-ey, niet komwerkenbijey.nl. Brand wordt herkend, verkeerde URL krijgt de klik.</td>
+        </tr>
+        <tr>
+          <td>ChatGPT / Perplexity op "sollicitatieprocedure EY"</td>
+          <td><span class="vis-q">Gedeeltelijk</span></td>
+          <td>Beschrijving klopt (game-based assessment, twee gesprekken) maar bron is ey.com of derde partijen — niet komwerkenbijey.nl/over-ey/sollicitatieprocedure.</td>
+        </tr>
+        <tr>
+          <td>JobPosting-indexering Google for Jobs</td>
+          <td><span class="vis-n">Niet via dit domein</span></td>
+          <td>Vacatures worden geïndexeerd via careers.ey.com; komwerkenbijey.nl fungeert alleen als overzichtsportaal, niet als vacaturesource.</td>
+        </tr>
+        <tr>
+          <td>FAQ-schema op sollicitatie/assessment-content</td>
+          <td><span class="vis-n">Afwezig</span></td>
+          <td>De sollicitatieprocedure-pagina heeft een perfect FAQ-waardig patroon (5 stappen, elk met uitleg) — zonder schema geen Rich Result.</td>
+        </tr>
+        <tr>
+          <td>Referral-traffic vanuit AI-tools (ChatGPT, Copilot, Brave)</td>
+          <td><span class="vis-y">Aanwezig, klein</span></td>
+          <td>7 actieve gebruikers via ChatGPT, 1 via Copilot in 4 weken. Cijfer is klein, maar trend is ontluikend — GEO-win nu kost minder dan straks.</td>
+        </tr>
+        <tr>
+          <td>LinkedIn als referentie-entry</td>
+          <td><span class="vis-y">Sterk</span></td>
+          <td>232 gebruikers via linkedin.com — belangrijkste niet-betaalde sociale kanaal voor employer branding.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Maturity model -->
+  <div class="mat-wrap fu" style="transition-delay:0.12s">
+    <div class="mat-title">GEO Volwassenheidsmodel — huidige positie vs. doelstelling 12 maanden</div>
+    <div class="mat-viz">
+
+      <div class="mat-zones">
+        <div class="mat-zone mat-zone-1"></div>
+        <div class="mat-zone mat-zone-2"></div>
+        <div class="mat-zone mat-zone-3"></div>
+        <div class="mat-zone mat-zone-4"></div>
+        <div class="mat-zone mat-zone-5"></div>
+      </div>
+      <div class="mat-zone-labels">
+        <span class="mat-zlbl">Onzichtbaar</span>
+        <span class="mat-zlbl">Vindbaar</span>
+        <span class="mat-zlbl">Relevant</span>
+        <span class="mat-zlbl">Gezaghebbend</span>
+        <span class="mat-zlbl">Bron</span>
+      </div>
+
+      <div class="mat-markers">
+        <div class="mat-marker mnow">
+          <span class="mat-mlabel">Nu &nbsp;(2.1)</span>
+          <div class="mat-mline"></div>
+          <div class="mat-mdot"></div>
+        </div>
+        <div class="mat-marker mtgt">
+          <span class="mat-mlabel">Doel &nbsp;(3.5)</span>
+          <div class="mat-mline"></div>
+          <div class="mat-mdot"></div>
+        </div>
+      </div>
+
+      <div class="mat-track">
+        <div class="mat-fill"></div>
+      </div>
+
+      <div class="mat-steps">
+        <div class="mat-step">
+          <div class="mat-sdot done"></div>
+          <div class="mat-slbl">Keywords</div>
+          <div class="mat-snum">Niveau 1</div>
+        </div>
+        <div class="mat-step">
+          <div class="mat-sdot done"></div>
+          <div class="mat-slbl">Answers</div>
+          <div class="mat-snum">Niveau 2</div>
+        </div>
+        <div class="mat-step">
+          <div class="mat-sdot"></div>
+          <div class="mat-slbl">Context</div>
+          <div class="mat-snum">Niveau 3</div>
+        </div>
+        <div class="mat-step">
+          <div class="mat-sdot"></div>
+          <div class="mat-slbl">Expertise</div>
+          <div class="mat-snum">Niveau 4</div>
+        </div>
+        <div class="mat-step">
+          <div class="mat-sdot"></div>
+          <div class="mat-slbl">Source</div>
+          <div class="mat-snum">Niveau 5</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="prose fu" style="transition-delay:0.22s">
+    <p>Komwerkenbijey.nl zit tussen niveau 2 (Answers) en 3 (Context). De site is <strong>vindbaar op zijn eigen naam</strong> en op redelijk veel branded queries, beschikt over thematische antwoordpagina's (Consulting, AI, Starter) en heeft een heldere structuur per doelgroep. Wat ontbreekt is de contextlaag: entity-SEO rond EY als werkgever, pillar-content per functietype (bv. "Wat doet een consultant bij EY in 2026"), thought-leadership content die buiten de eigen vacatures verwijst wordt, en structured data die AI-systemen in staat stelt de site <em>als bron</em> te citeren.</p>
+    <p>Het bereiken van niveau 3 tot 4 betekent niet méér paid klikken. Het betekent content en data-infrastructuur die Google en ChatGPT <strong>kiezen</strong> als EY-antwoord — waarbij het goed is dat kandidaten het platform al met 78 seconden engagement en 14% bounce waarderen. De bovenkant van de funnel is zwak; de onderkant werkt.</p>
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     7. TOP BEVINDINGEN
+══════════════════════════════════════════ -->
+<div class="s" id="s-top-bevindingen">
+<div class="s-inner">
+  <div class="label fu">Bevindingen</div>
+  <h2 class="section-h fu">Wat we gevonden hebben</h2>
+
+  <div class="findings-list">
+
+    <div class="finding fu">
+      <div class="f-num">01</div>
+      <div>
+        <div class="f-title">61% van het verkeer is betaald — één Google Ads-campagne weg en de trechter valt stil</div>
+        <p class="f-context">Van de 5.245 actieve gebruikers kwamen er 3.025 binnen via google/cpc. Nog eens 182 via andere paid-kanalen (display, Instagram, Facebook). Organisch via Google en Bing samen: 554 gebruikers — 10,6%. Het platform performt goed (78s engagement, lage bounce op conversiepagina's), maar het komt niet door de organische laag heen. Dit is een recruitment-marketing-model dat maandelijks herbetaald moet worden, niet een platform dat over tijd compounding oplevert.</p>
+        <span class="f-tag str">Structureel</span>
+      </div>
+    </div>
+
+    <div class="finding fu" style="transition-delay:0.06s">
+      <div class="f-num">02</div>
+      <div>
+        <div class="f-title">Het domein heeft geen enkele vacature-pagina op het eigen domein</div>
+        <p class="f-context">Elke klik op een vacature stuurt de kandidaat naar careers.ey.com of eyglobal.yello.co. Dit is een ATS-beperking — niet ongewoon — maar maakt wel dat Google for Jobs, JobPosting schema en AI-citaties de SAP SuccessFactors- en Yello-domeinen belonen in plaats van komwerkenbijey.nl. Het opzetten van een lichte job-syndicatielaag (bv. via Webflow CMS met dagelijkse sync) geeft 200+ vacaturepagina's die WEL bij het merk horen — en dus gaan ranken onder "werken bij ey consultant amsterdam", "traineeship assurance utrecht" en alle long-tail combinaties.</p>
+        <span class="f-tag strat">Strategisch</span>
+      </div>
+    </div>
+
+    <div class="finding fu" style="transition-delay:0.06s">
+      <div class="f-num">03</div>
+      <div>
+        <div class="f-title">Title tags op kernpagina's zijn te lang, te kort of te generiek — allemaal quick fixes</div>
+        <p class="f-context">/vacatures gebruikt een title van 96 tekens (afgekapt in SERP). /tax heeft als title letterlijk "Tax". De homepage titel is OK maar mist context-keywords. Dit zijn correcties die binnen een dag via Webflow's page settings zijn door te voeren, met directe impact op CTR in zoekresultaten. Voorgestelde herschrijvingen: <code>"Vacatures bij EY | Consultant · Assurance · Tax · Traineeships"</code> (60 tekens), <code>"Vacatures Tax bij EY | Fiscalisten, adviseurs en tax technologists"</code> (65 tekens), <code>"Werken bij EY | Vacatures, traineeships en starters | EY Careers"</code> (62 tekens).</p>
+        <span class="f-tag qw">Quick win</span>
+      </div>
+    </div>
+
+    <div class="finding fu" style="transition-delay:0.06s">
+      <div class="f-num">04</div>
+      <div>
+        <div class="f-title">De auto-vertaling creëert duplicate-content ruis — deïndexeren scheelt crawl-budget en geeft NL meer gewicht</div>
+        <p class="f-context">GA4 laat pageviews zien op URL's in Oekraïens, Farsi, Hindi, Turks, Bulgaars en ~15 andere talen — veelal 0–2 bezoekers, vaak met concatenatie-bugs in de titel (" --- " tussen EN en NL versie). Deze varianten nemen crawl-budget op, verdunnen het autoriteitsignaal van de Nederlandse hoofdvarianten en kunnen zelfs als spam-signaal worden geïnterpreteerd. Aanbeveling: houd NL en EN-UK actief, zet alle overige locales op <code>noindex</code> of sluit ze af in robots.txt.</p>
+        <span class="f-tag qw">Quick win</span>
+      </div>
+    </div>
+
+    <div class="finding fu" style="transition-delay:0.06s">
+      <div class="f-num">05</div>
+      <div>
+        <div class="f-title">"Werken met AI bij EY" — meest bezochte thema, hoogste bounce (43%)</div>
+        <p class="f-context">Het AI-thema is zowel inhoudelijk als commercieel EY's sterkste kaart richting 2026-kandidaten. Het verkeer is er al: 455 views, 280 actieve gebruikers in 4 weken. Maar 43% bouncet direct — de hoogste van alle top-10 pagina's. De content sluit niet aan bij wat een ChatGPT- of Copilot-zoekende kandidaat verwacht: concrete rollen, concrete tools, concrete cases. Scherpere intent-matching, een FAQPage-blok ("Welke AI-tools gebruik je bij EY?", "Wat is het verschil tussen AI Consulting en Data Engineering?") en verhalen van AI-collega's brengt zowel bounce als AI-citeerbaarheid omlaag.</p>
+        <span class="f-tag qw">Quick win</span>
+      </div>
+    </div>
+
+    <div class="finding fu" style="transition-delay:0.06s">
+      <div class="f-num">06</div>
+      <div>
+        <div class="f-title">komwerkenbijey.nl en ey.com/nl_nl/werken-bij-ey vissen in dezelfde vijver — niemand wint</div>
+        <p class="f-context">Beide EY-domeinen concurreren organisch om dezelfde queries. ey.com heeft de autoriteit (decennia backlinks, globale domein-signalen). komwerkenbijey.nl heeft de kandidaatervaring. De 670 referrals vanuit ey.com bevestigen dat de twee niet gescheiden zijn — maar zolang er geen expliciete rolverdeling is (ey.com = corporate, komwerkenbijey.nl = kandidaatreis), zal Google ey.com blijven voorkeuren. Dit is de enige bevinding die niet technisch oplosbaar is — het vraagt afstemming tussen EY NL Marketing en EY Global Digital over positionering, canonicalisatie en kruislinking.</p>
+        <span class="f-tag strat">Strategisch</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     8. ROADMAP
+══════════════════════════════════════════ -->
+<div class="s" id="s-roadmap">
+<div class="s-inner">
+  <div class="label fu">Roadmap</div>
+  <h2 class="section-h fu">Roadmap naar minder afhankelijkheid van paid</h2>
+
+  <div class="timeline-wrap fu" style="transition-delay:0.08s">
+    <div class="timeline-track"></div>
+    <div class="timeline">
+
+      <div class="phase">
+        <div class="ph-circle">F1</div>
+        <div class="ph-title">Fundament</div>
+        <div class="ph-dur">Maand 1 – 2</div>
+        <div class="ph-actions">
+          <div class="ph-action"><div class="ph-dot"></div><span>Title tags herschrijven voor /vacatures, /tax en alle vakgebied-hubs — 10 pagina's, &lt;1 dag werk via Webflow page settings</span></div>
+          <div class="ph-action"><div class="ph-dot"></div><span>Placeholder hero vervangen door geoptimaliseerde video (≤3MB) met poster image — directe LCP-verbetering op homepage</span></div>
+          <div class="ph-action"><div class="ph-dot"></div><span>Auto-vertaalde taalvarianten (alles behalve NL + EN-UK) op <code>noindex</code> zetten via Webflow custom code</span></div>
+          <div class="ph-action"><div class="ph-dot"></div><span>JSON-LD schema.org implementeren: Organization op homepage, FAQPage op sollicitatieprocedure</span></div>
+          <div class="ph-action"><div class="ph-dot"></div><span>Baseline vastleggen: 5.245 gebruikers, 11% organic share — nulmeting voor 12-maanden roadmap</span></div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="ph-circle">F2</div>
+        <div class="ph-title">Content &amp; jobs on-domain</div>
+        <div class="ph-dur">Maand 2 – 5</div>
+        <div class="ph-actions">
+          <div class="ph-action"><div class="ph-dot"></div><span>Vacature-syndicatielaag: Webflow CMS koppelen aan SAP SuccessFactors-export, elke vacature krijgt eigen URL op komwerkenbijey.nl met JobPosting schema</span></div>
+          <div class="ph-action"><div class="ph-dot"></div><span>Werken met AI-pagina herzien: intentgerichte content, concrete rollen &amp; tools, FAQPage-blok — bounce van 43% naar &lt;20%</span></div>
+          <div class="ph-action"><div class="ph-dot"></div><span>Pillar-content per doelgroep: "Werken als consultant bij EY" / "Werken als fiscalist bij EY" — 800+ woorden, AI-leesbaar</span></div>
+          <div class="ph-action"><div class="ph-dot"></div><span>Verhalen-sectie herzien op AI-citeerbaarheid: directe quotes, functietitels als headers, context per vakgebied</span></div>
+          <div class="ph-action"><div class="ph-dot"></div><span>Alignment-sessie EY Global: canonicalstrategie afstemmen tussen komwerkenbijey.nl en ey.com/nl_nl</span></div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="ph-circle">F3</div>
+        <div class="ph-title">Autoriteit &amp; AI-zichtbaarheid</div>
+        <div class="ph-dur">Maand 5 – 12</div>
+        <div class="ph-actions">
+          <div class="ph-action"><div class="ph-dot"></div><span>Thought leadership over werken bij Big 4 — onderzoek, data-assets, gastartikelen op accountancy-platforms</span></div>
+          <div class="ph-action"><div class="ph-dot"></div><span>GEO-monitoring inrichten: ChatGPT-, Perplexity- en Gemini-tracking op top-50 relevante queries per kwartaal</span></div>
+          <div class="ph-action"><div class="ph-dot"></div><span>Paid-budget herverdelen: van branded-bidding (waar SEO zou moeten winnen) naar non-branded acquisitie op knelpuntrollen</span></div>
+          <div class="ph-action"><div class="ph-dot"></div><span>Doel: organisch aandeel van 11% naar 25–30%, gelijkwaardig aan benchmark NL-carrièresites zoals werkenbijdeloitte.nl</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     9. WHAT'S NEXT
+══════════════════════════════════════════ -->
+<div class="s" id="s-whats-next">
+<div class="s-inner">
+  <div class="label fu">Vervolgstap</div>
+  <div class="next-split">
+
+    <div class="fu">
+      <h2 class="next-h">Wat doen we nu?</h2>
+      <p class="prose">Het EY Careers-platform heeft in 4 weken bewezen dat het werkt zodra een kandidaat binnen is: 78 seconden engagement, lage bounce op de conversiepagina's, heldere funnel van vakgebied naar vacature. De uitdaging zit niet in de site — die doet wat hij moet doen. De uitdaging zit in hoe de site gevonden wordt.</p>
+      <br>
+      <p class="prose">Een verschuiving van 61% paid naar een gezonder 40% paid / 30% organic / 30% overig is met de huidige fundering haalbaar binnen 12 maanden — mits de zes bevindingen uit deze scan adres krijgen. <strong>Goldfizh kan die verschuiving begeleiden</strong>, van de eerste quick wins tot de GEO-monitoring die laat zien dat EY als bron wordt geciteerd door ChatGPT in plaats van alleen gevonden via Google Ads.</p>
+    </div>
+
+    <div class="next-actions fu" style="transition-delay:0.15s">
+      <div class="next-action">
+        <div class="na-num">1</div>
+        <div>
+          <div class="na-title">Quick-win sprint (4 weken)</div>
+          <p class="na-desc">Implementatie van fase 1: title tag-herschrijvingen, placeholder hero vervangen, auto-vertaling deïndexeren, JSON-LD schema rollout. Gedocumenteerd en meetbaar via GA4 en Search Console.</p>
+        </div>
+      </div>
+      <div class="next-action">
+        <div class="na-num">2</div>
+        <div>
+          <div class="na-title">Vacature-on-domain workstream</div>
+          <p class="na-desc">Samen met EY IT en het ATS-team een syndicatielaag opzetten zodat elke vacature een eigen URL op komwerkenbijey.nl krijgt met complete JobPosting-markup — basis voor Google for Jobs en AI-zichtbaarheid.</p>
+        </div>
+      </div>
+      <div class="next-action">
+        <div class="na-num">3</div>
+        <div>
+          <div class="na-title">Maandelijks GEO-dashboard</div>
+          <p class="na-desc">Zichtbaarheid in ChatGPT, Perplexity, Google AI Overviews en Google for Jobs. Rankings op de 30 belangrijkste recruitment-queries. Organic share versus paid. Één view voor marketing, recruitment en leiderschap.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     10. LET'S GO
+══════════════════════════════════════════ -->
+<section id="closing">
+  <div class="closing-glow"></div>
+  <div class="pt-layer" id="pt-close"></div>
+  <div class="close-center fu">
+    <h2 class="close-h">Let's go!</h2>
+    <p class="close-sub">Goldfizh Digital Agency — Powered by the new generation.</p>
+    <p class="close-url">www.goldfizh.nl</p>
+  </div>
+</section>
+
+
+<script>
+  const sections = [
+    { id: 'cover',              label: 'Cover' },
+    { id: 's-vooraf',           label: 'Vooraf' },
+    { id: 's-wie-is-ey',        label: 'EY & markt' },
+    { id: 's-verkeer',          label: 'Verkeer' },
+    { id: 's-technische-audit', label: 'Technisch' },
+    { id: 's-geo',              label: 'GEO' },
+    { id: 's-top-bevindingen',  label: 'Bevindingen' },
+    { id: 's-roadmap',          label: 'Roadmap' },
+    { id: 's-whats-next',       label: "What's next" },
+    { id: 'closing',            label: "Let's go" }
+  ];
+
+  const dotsEl = document.getElementById('dots');
+  sections.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'dot';
+    btn.title = s.label;
+    btn.setAttribute('aria-label', `Ga naar ${s.label}`);
+    btn.addEventListener('click', () =>
+      document.getElementById(s.id).scrollIntoView({ behavior: 'smooth' })
+    );
+    dotsEl.appendChild(btn);
+  });
+  const allDots = dotsEl.querySelectorAll('.dot');
+
+  const progressEl = document.getElementById('progress');
+  function onScroll() {
+    const scrollTop = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    progressEl.style.width = (docH > 0 ? (scrollTop / docH) * 100 : 0) + '%';
+    let active = 0;
+    sections.forEach((s, i) => {
+      const el = document.getElementById(s.id);
+      if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.5) active = i;
+    });
+    allDots.forEach((d, i) => d.classList.toggle('active', i === active));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+  document.querySelectorAll('.fu').forEach(el => observer.observe(el));
+
+  function spawnParticles(id, count) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    for (let i = 0; i < count; i++) {
+      const pt = document.createElement('div');
+      pt.className = 'pt';
+      const size  = Math.random() * 2.8 + 0.8;
+      const x     = Math.random() * 100;
+      const y     = Math.random() * 100;
+      const dur   = Math.random() * 18 + 10;
+      const delay = -(Math.random() * 22);
+      const dx    = ((Math.random() - 0.5) * 80) + 'px';
+      const mop   = (Math.random() * 0.3 + 0.07).toFixed(2);
+      const color = Math.random() > 0.6 ? '#a78bfa' : '#7c3aed';
+      pt.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${x}%; top:${y}%;
+        background:${color};
+        --px:${dx}; --mop:${mop};
+        animation-duration:${dur}s;
+        animation-delay:${delay}s;
+        opacity:0;
+      `;
+      el.appendChild(pt);
+    }
+  }
+  spawnParticles('pt-cover', 60);
+  spawnParticles('pt-close', 50);
+
+  document.querySelectorAll('.finding').forEach((el, i) => {
+    if (!el.style.transitionDelay) el.style.transitionDelay = (i * 0.07) + 's';
+  });
+</script>
+</body>
+</html>
